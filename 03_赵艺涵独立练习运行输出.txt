@@ -1,0 +1,6 @@
+总行数: 557
+按渠道订单数:
+  TikTok Shop: 299
+  Instagram: 131
+  Amazon US: 127
+

@@ -1,0 +1,29 @@
+== 1/4 生成模拟订单数据 ==
+[OK] 已生成 557 行原始数据 -> C:\Users\kk蒂大王a\Desktop\C3C_刘衡慧_赵艺涵_交付\liuhenghui-zhaoyihan_C3C_联合产出\dorm-shop-analytics\data\orders_raw.csv
+[NOTE] 其中包含 4 条空价格、5 条废单、6 条重复行，需在 analyze.py 中清洗
+== 2/4 清洗 + 计算 KPI ==
+[OK] 原始 557 行 -> 清洗后 546 行
+     废单 5｜重复 6｜补价 4｜斜杠日期 60
+[OK] KPI: GMV $11,818.57｜净收入 $11,042.57｜退货率 6.57%｜毛利率 57.75%
+[OK] 输出 -> kpi.json / sku_summary.csv / daily_summary.csv
+== 3/4 生成看板 dashboard.html ==
+[OK] 正式看板已生成 -> C:\Users\kk蒂大王a\Desktop\C3C_刘衡慧_赵艺涵_交付\liuhenghui-zhaoyihan_C3C_联合产出\dorm-shop-analytics\dashboard.html
+     峰值刻度 $392｜周期 2026-09-02 至 2026-11-30
+== 4/4 运行单元测试 ==
+test_drop_duplicate_order_id (test_analyze.TestClean.test_drop_duplicate_order_id) ... ok
+test_drop_non_positive_qty (test_analyze.TestClean.test_drop_non_positive_qty) ... ok
+test_fill_empty_price_with_sku_median (test_analyze.TestClean.test_fill_empty_price_with_sku_median) ... ok
+test_returned_only_accepts_0_1 (test_analyze.TestClean.test_returned_only_accepts_0_1) ... ok
+test_bad_date_raises (test_analyze.TestDateParsing.test_bad_date_raises) ... ok
+test_slash_and_dot_formats (test_analyze.TestDateParsing.test_slash_and_dot_formats) ... ok
+test_channel_rows_summed (test_analyze.TestKPI.test_channel_rows_summed) ... ok
+test_net_revenue_and_return_rate (test_analyze.TestKPI.test_net_revenue_and_return_rate) ... ok
+test_roas_uses_net_revenue_not_gmv (test_analyze.TestKPI.test_roas_uses_net_revenue_not_gmv) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.009s
+
+OK
+
+完成。直接用浏览器打开： C:\Users\kk蒂大王a\Desktop\C3C_刘衡慧_赵艺涵_交付\liuhenghui-zhaoyihan_C3C_联合产出\dorm-shop-analytics\dashboard.html
+
